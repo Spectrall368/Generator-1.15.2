@@ -110,7 +110,7 @@ package ${package}.init;
 	// Start of user code block custom blocks
 	// End of user code block custom blocks
 
-	<#if hasTransparentBlocks || hasTintedBlocks || hasTintedBlockItems || (signs?size != 0)>
+	<#if hasTransparentBlocks || hasTintedBlocks || hasTintedBlockItems>
 	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT) public static class BlocksClientSideHandler {
         <#if hasTransparentBlocks>
 	    @SubscribeEvent public static void clientSetup(FMLClientSetupEvent event) {
@@ -148,14 +148,6 @@ package ${package}.init;
 						 ${block.getModElement().getName()}Block.itemColorLoad(event);
 					</#if>
 				</#if>
-			</#list>
-		}
-		</#if>
-
-		<#if signs?size != 0>
-		@SubscribeEvent public static void clientSignSetup(FMLClientSetupEvent event) {
-			<#list signs as block>
-				Atlases.addWoodType(${JavaModName}WoodTypes.${block.getModElement().getRegistryNameUpper()}_WOOD_TYPE);
 			</#list>
 		}
 		</#if>
