@@ -1,2 +1,2 @@
 (${input$entity} instanceof LivingEntity && ((LivingEntity) ${input$entity}).getAttribute(${generator.map(field$attribute, "attributes")})
-	.func_225505_c_().stream().anyMatch((e) -> e.getID().equals(UUID.fromString("${w.getUUID(field$name)}"))))
+	.getModifiers().stream().anyMatch((e) -> e.getID().equals(UUID.fromString("${w.getUUID(field$name)}"))))

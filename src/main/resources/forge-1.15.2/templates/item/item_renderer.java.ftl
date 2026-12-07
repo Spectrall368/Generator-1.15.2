@@ -36,13 +36,15 @@ import net.minecraft.client.renderer.ItemRenderer;
 
 <@javacompress>
 @OnlyIn(Dist.CLIENT) public class ${name}ItemRenderer extends ItemStackTileEntityRenderer {
-	private final ItemStack transformSource;
+	private final Supplier<ItemStack> transformSource;
 
 	private final Map<Integer, EntityModel<?>> models = new HashMap<>();
 	private final long start;
 
+	private final ResourceLocation DEFAULT_TEXTURE = new ResourceLocation("${data.texture.format("%s:textures/item/%s")}.png");
+
 	public ${name}ItemRenderer() {
-		this.transformSource = new ItemStack(${JavaModName}Items.${REGISTRYNAME}.get());
+		this.transformSource = Suppliers.memoize(() -> new ItemStack(${JavaModName}Items.${REGISTRYNAME}.get()));
 
 		this.start = System.currentTimeMillis();
 
@@ -60,7 +62,7 @@ import net.minecraft.client.renderer.ItemRenderer;
 
 	@Override public void render(ItemStack itemstack, MatrixStack poseStack, IRenderTypeBuffer bufferSource, int packedLight, int packedOverlay) {
 		EntityModel<?> model = this.models.get(0);
-		ResourceLocation texture = new ResourceLocation("${data.texture.format("%s:textures/item/%s")}.png");
+		ResourceLocation texture = DEFAULT_TEXTURE;
 		<#list data.getModels() as model>
 			<#if model.hasCustomJAVAModel()>
 			if (<#list model.stateMap.entrySet() as entry>
@@ -75,7 +77,7 @@ import net.minecraft.client.renderer.ItemRenderer;
 		if (model == null) return;
 
 		poseStack.push();
-		Minecraft.getInstance().getItemRenderer().getItemModelWithOverrides(this.transformSource, null, null);
+		Minecraft.getInstance().getItemRenderer().getItemModelWithOverrides(this.transformSource.get(), null, null);
 		poseStack.translate(0.5, 1.5, 0.5);
 		poseStack.rotate(Vector3f.ZP.rotationDegrees(180.0F));
 		poseStack.scale(1, 1, -1);

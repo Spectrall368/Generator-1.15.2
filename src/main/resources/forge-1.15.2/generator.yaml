@@ -1,7 +1,7 @@
 name: Forge for @minecraft (@buildfileversion)
 status: deprecated
 buildfileversion: 31.2.62
-subversion: 1.1 # force setup re-run to update build script for MCREATOR_JVM_OPTIONS
+subversion: 1.2 # used to force project base regeneration
 
 import:
   - datapack-1.15.x
@@ -28,6 +28,7 @@ import_formatter:
     Items: net.minecraft.item
     Multimap: com.google.common.collect
     ImmutableSet: com.google.common.collect
+    ImmutableMap: com.google.common.collect
     Iterables: com.google.common.collect
 
 # base generator roots
@@ -84,6 +85,12 @@ base_templates:
       - "${w.getGElementsOfType('gamerule')?filter(e -> e.type.equals('Number') || e.type.equals('Logic'))?size != 0}"
       - "${w.getGElementsOfType('projectile')?filter(e -> (e.modelWidth > 0.5) || (e.modelHeight > 0.5))?size != 0}"
       - "${w.hasElementsOfType('villagerprofession')}"
+      - "${w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0}"
+  - template: elementinits/dispensebehaviors.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDispenseBehaviors.java"
+    condition_any:
+      - "${w.getGElementsOfType('itemextension')?filter(e -> e.hasDispenseBehavior)?size != 0}"
+      - "${w.hasElementsOfType('specialentity')}"
   - template: elementinits/features.java.ftl
     writer: java
     condition_any:

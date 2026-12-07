@@ -15,5 +15,9 @@ public net.minecraft.entity.projectile.AbstractArrowEntity field_213878_az #pier
 public net.minecraft.entity.projectile.AbstractArrowEntity field_70257_an # ticksInAir
 </#if>
 
+<#if w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0>
+public-f net.minecraft.tileentity.TileEntityType field_223046_I # validBlocks
+</#if>
+
 # Start of user code block custom ATs
 # End of user code block custom ATs

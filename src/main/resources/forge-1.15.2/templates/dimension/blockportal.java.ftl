@@ -100,13 +100,14 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 	}
 
 	@Override public void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
-		if (<#if hasProcedure(data.portalUseCondition)><@procedureCode data.portalUseCondition, {
+		if (!world.isRemote && <#if hasProcedure(data.portalUseCondition)><@procedureCode data.portalUseCondition, {
         		"x": "pos.getX()",
         		"y": "pos.getY()",
         		"z": "pos.getZ()",
         		"entity": "entity",
         		"world": "world"
-        		}, false/> && </#if>!entity.isPassenger() && !entity.isBeingRidden() && entity.isNonBoss() && !entity.world.isRemote()) {
+        		}, false/> && </#if>!entity.isPassenger() && !entity.isBeingRidden()) {
+
 			if (entity.timeUntilPortal > 0) {
 				entity.timeUntilPortal = entity.getPortalCooldown();
 			} else if (entity.dimension != DimensionType.byName(new ResourceLocation("${modid}:${registryname}"))) {
@@ -116,7 +117,6 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 				entity.timeUntilPortal = entity.getPortalCooldown();
 				teleportToDimension(entity, pos, DimensionType.OVERWORLD);
 			}
-
 		}
 	}
 
