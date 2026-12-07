@@ -201,9 +201,9 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern<#el
 		if(entity instanceof ServerPlayerEntity) {
 			<#if hasProcedure(data.openGUIOnRightClick)>
 			if (<@procedureCode data.openGUIOnRightClick, {
-				"x": "entity.posX",
-				"y": "entity.posY",
-				"z": "entity.posZ",
+				"x": "entity.getPosX()",
+				"y": "entity.getPosY()",
+				"z": "entity.getPosZ()",
 				"world": "entity.world",
 				"entity": "(ServerPlayerEntity) entity",
 				"itemstack": "ar.getResult()"
