@@ -177,12 +177,12 @@ package ${package}.init;
 	}
 
     private static void modify(TileEntityType<?> blockEntityType, Block... blocksToAdd) {
-        Set<Block> currentValidBlocks = new HashSet<>(Collections.unmodifiableSet(blockEntityType.validBlocks));
+        Set<Block> currentValidBlocks = new HashSet<>(Collections.unmodifiableSet(((BlockEntityTypeAccessor) blockEntityType).getValidBlocks()));
 
         for (Block block : blocksToAdd)
             currentValidBlocks.add(block);
 
-        blockEntityType.validBlocks = currentValidBlocks;
+        ((BlockEntityTypeAccessor) blockEntityType).setValidBlocks(currentValidBlocks);
     }
 	</#if>
 }

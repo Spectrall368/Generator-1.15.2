@@ -16,7 +16,6 @@ public net.minecraft.entity.projectile.AbstractArrowEntity field_70257_an # tick
 </#if>
 
 <#if w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0>
-public-f net.minecraft.tileentity.TileEntityType field_223046_I # validBlocks
 public net.minecraft.block.WoodType <init>(Ljava/lang/String;)V
 public net.minecraft.block.WoodType func_227047_a_(Lnet/minecraft/block/WoodType;)Lnet/minecraft/block/WoodType; # register
 </#if>

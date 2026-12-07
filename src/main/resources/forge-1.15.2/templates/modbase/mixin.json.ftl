@@ -1,8 +1,7 @@
 <#assign mixins = []>
 <#if w.getGElementsOfType("block")?filter(e -> e.isSign())?size != 0>
-	<#assign mixins = mixins + ['BlockEntityTypeAccessor']>
+	<#assign mixins = mixins + ['BlockEntityTypeAccessor', 'AtlasesMixin']>
 </#if>
-
 {
   "required": true,
   "package": "${package}.mixin",
@@ -16,5 +15,5 @@
   "injectors": {
     "defaultRequire": 1
   },
-  "minVersion": "0.8.4"
+  "minVersion": "0.8.2"
 }
