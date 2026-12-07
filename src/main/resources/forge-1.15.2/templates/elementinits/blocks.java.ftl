@@ -179,11 +179,9 @@ package ${package}.init;
 
 	<#if signs?size != 0>
 	@SubscribeEvent public static void registerSigns(FMLCommonSetupEvent event) {
-		event.enqueueWork(() -> {
             <#list signs as block>
                 modify(TileEntityType.SIGN, ${block.getModElement().getRegistryNameUpper()}.get(), ${block.getWallRegistryNameUpper()}.get());
             </#list>
-		});
 	}
 
     private static void modify(TileEntityType<?> blockEntityType, Block... blocksToAdd) {

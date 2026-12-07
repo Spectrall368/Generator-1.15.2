@@ -46,7 +46,6 @@ package ${package}.init;
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD) public class ${JavaModName}DispenseBehaviors {
 
 	@SubscribeEvent public static void init(FMLCommonSetupEvent event) {
-		event.enqueueWork(() -> {
 			<#list itemextensions as extension>
 			DispenserBlock.registerDispenseBehavior(${mappedMCItemToItem(extension.item)},
 			<#if hasProcedure(extension.dispenseSuccessCondition)>
@@ -59,10 +58,10 @@ package ${package}.init;
 					int y = blockSource.getBlockPos().getY();
 					int z = blockSource.getBlockPos().getZ();
 
-					this.setSuccessful(<@procedureOBJToConditionCode extension.dispenseSuccessCondition/>);
+					this.successful = <@procedureOBJToConditionCode extension.dispenseSuccessCondition/>;
 
 					<#if hasProcedure(extension.dispenseResultItemstack)>
-						boolean success = this.isSuccessful();
+						boolean success = this.successful;
 						<#if hasReturnValueOf(extension.dispenseResultItemstack, "itemstack")>
 							return <@procedureOBJToItemstackCode extension.dispenseResultItemstack, false/>;
 						<#else>
@@ -73,9 +72,9 @@ package ${package}.init;
 							return itemstack;
 						</#if>
 					<#else>
-						if (this.isSuccessful()) {
+						if (this.successful)
 							itemstack.shrink(1);
-						}
+
 						return itemstack;
 					</#if>
 				}
@@ -120,7 +119,6 @@ package ${package}.init;
 			DispenserBlock.registerDispenseBehavior(${JavaModName}Items.${entity.getModElement().getRegistryNameUpper()}.get(),
 					new ${JavaModName}BoatDispenseItemBehavior(${JavaModName}Boat.Type.${entity.getModElement().getRegistryNameUpper()}));
 			</#list>
-		});
 	}
 
 	<#if specialentities?size != 0>

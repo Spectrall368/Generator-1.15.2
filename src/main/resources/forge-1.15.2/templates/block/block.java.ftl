@@ -266,12 +266,6 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
    	}
    	</#if>
 
-	<#if (data.hasTransparency || data.blockBase! == "Leaves") && !data.isNotColidable> <#-- No collision implies no occlusion -->
-   	@Override public boolean isSolid(BlockState state) {
-		return false;
-   	}
-	</#if>
-
 	<#if defaultStateCustomShape || statesWithCustomShape?has_content>
 		<#if data.rotationMode != 0 || statesWithCustomShape?has_content>
 		private ImmutableMap<BlockState, VoxelShape> makeShapes() {
