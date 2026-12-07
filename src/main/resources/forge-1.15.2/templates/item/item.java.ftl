@@ -190,7 +190,7 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern<#el
 			}, false/>)
 			</#if>
 			if (entity.abilities.isCreativeMode || findAmmo(entity) != ItemStack.EMPTY) {
-				ar = ActionResult.resultSuccess(entity.getHeldItem(hand));
+				ar = ActionResult.resultConsume(entity.getHeldItem(hand));
 				entity.setActiveHand(hand);
 			}
 		<#elseif shouldExplicitlyCallStartUsing>

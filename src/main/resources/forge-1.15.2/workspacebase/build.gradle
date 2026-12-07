@@ -47,7 +47,7 @@ minecraft {
 if (file("src/main/resources/${modid}.mixins.json").exists()) {
     tasks.jar {
         manifest {
-            attributes['MixinConfigs'] = "${mod_id}.mixins.json"
+            attributes['MixinConfigs'] = "${modid}.mixins.json"
         }
     }
 }
