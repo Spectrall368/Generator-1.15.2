@@ -56,8 +56,7 @@ package ${package}.world.teleporter;
 	${mcc.getMethod("net.minecraft.world.Teleporter", "placeInExistingPortal", "BlockPos", "Vec3d", "Direction", "double", "double", "boolean")
 		.replace("NetherPortalBlock.createPatternHelper", name + "PortalBlock.createPatternHelper")
 		.replace("PointOfInterestType.NETHER_PORTAL", "poi")
-		.replace("TicketType.PORTAL", "CUSTOM_PORTAL")
-		.replace("Blocks.NETHER_PORTAL", JavaModName + "Blocks." + REGISTRYNAME + "_PORTAL.get()")}
+		.replace("TicketType.PORTAL", "CUSTOM_PORTAL")}
 
 	${mcc.getMethod("net.minecraft.world.Teleporter", "placeInPortal", "Entity", "float")
 		.replace("p_222268_1_.getTeleportDirection()", "teleportDirection")

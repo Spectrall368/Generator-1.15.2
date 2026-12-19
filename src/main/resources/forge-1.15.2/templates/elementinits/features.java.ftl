@@ -34,17 +34,17 @@
  */
 package ${package}.init;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD) public class ${JavaModName}Features {
+@Mod.EventBusSubscriber public class ${JavaModName}Features {
 	public static final Random RAND = new Random();
 
-	public static final DeferredRegister<Feature<?>> REGISTRY = new DeferredRegister<>(ForgeRegistries.FEATURES, ${JavaModName}.MODID);
+	public static final DeferredRegister<Feature<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.FEATURES, ${JavaModName}.MODID);
 
 	private static final List<FeatureRegistration> FEATURE_REGISTRATIONS = new ArrayList<>();
 
 	<#list w.getGElementsOfType("feature") as feature>
 			public static final RegistryObject<Feature<?>> ${feature.getModElement().getRegistryNameUpper()} =
 				register("${feature.getModElement().getRegistryName()}", ${feature.getModElement().getName()}Feature::feature,
-						new FeatureRegistration(GenerationStage.Decoration.${generator.map(feature.generationStep, "generationsteps")},
+						new FeatureRegistration(GenerationStage.Decoration.${feature.generationStep},
 							${feature.getModElement().getName()}Feature.GENERATE_BIOMES,
 							${feature.getModElement().getName()}Feature::configuredFeature)
 				);

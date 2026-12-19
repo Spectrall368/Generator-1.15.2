@@ -20,5 +20,9 @@ public net.minecraft.block.WoodType <init>(Ljava/lang/String;)V
 public net.minecraft.block.WoodType func_227047_a_(Lnet/minecraft/block/WoodType;)Lnet/minecraft/block/WoodType; # register
 </#if>
 
+<#if w.hasElementsOfType("armor")>
+public net.minecraft.item.ArmorItem field_185084_n # ARMOR_MODIFIERS
+</#if>
+
 # Start of user code block custom ATs
 # End of user code block custom ATs
