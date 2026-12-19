@@ -120,12 +120,12 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 		}
 	}
 
-	private void teleportToDimension(Entity entity, BlockPos pos, DimensionType destinationType) {
+	private static void teleportToDimension(Entity entity, BlockPos pos, DimensionType destinationType) {
 		entity.changeDimension(destinationType, getTeleporterForDimension(entity, pos, entity.getServer().getWorld(destinationType)));
 	}
 
-	private ${name}Teleporter getTeleporterForDimension(Entity entity, BlockPos pos, ServerWorld nextWorld) {
-		BlockPattern.PatternHelper bph = ${JavaModName}Blocks.${REGISTRYNAME}_PORTAL.get().createPatternHelper(entity.world, pos);
+	private static ${name}Teleporter getTeleporterForDimension(Entity entity, BlockPos pos, ServerWorld nextWorld) {
+		BlockPattern.PatternHelper bph = createPatternHelper(entity.world, pos);
 		double d0 = bph.getForwards().getAxis() == Direction.Axis.X ? (double) bph.getFrontTopLeft().getZ() : (double) bph.getFrontTopLeft().getX();
 		double d1 = bph.getForwards().getAxis() == Direction.Axis.X ? entity.getPosZ() : entity.getPosX();
 		d1 = Math.abs(MathHelper.pct(d1 - (double) (bph.getForwards().rotateY().getAxisDirection() == Direction.AxisDirection.NEGATIVE ? 1 : 0), d0, d0 - (double) bph.getWidth()));
@@ -134,7 +134,6 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 	}
 
 	public static class Size ${mcc.getInnerClassBody("net.minecraft.block.NetherPortalBlock", "Size")
-					.replace("Blocks.OBSIDIAN", mappedBlockToBlock(data.portalFrame)?string)
 					.replace("Blocks.NETHER_PORTAL", JavaModName + "Blocks." + REGISTRYNAME + "_PORTAL.get()")
 					.replace("this.world.getBlockState(blockpos.down()).isPortalFrame(this.world, blockpos.down())",
 						"(this.world.getBlockState(blockpos.down()).getBlock() == " + mappedBlockToBlock(data.portalFrame) + ")")

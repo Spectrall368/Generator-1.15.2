@@ -36,8 +36,8 @@ public class ${JavaModName}SkyboxRenderer {
 
 	<#list dimensions as dimension>
 		<#if dimension.enableCustomSkyboxTextures || dimension.enableCustomSunMoonTextures>
-			private static final RegistryKey ${dimension.getModElement().getRegistryNameUpper()}
-				= RegistryKey.getOrCreateKey(Registry.WORLD_KEY, new ResourceLocation("${modid}:${dimension.getModElement().getRegistryName()}"));
+			private static final DimensionType ${dimension.getModElement().getRegistryNameUpper()}
+				= DimensionType.byName(new ResourceLocation("${modid}:${dimension.getModElement().getRegistryName()}"));
 		</#if>
 		<#if dimension.enableCustomSkyboxTextures>
 			private static final ResourceLocation ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX
@@ -57,7 +57,7 @@ public class ${JavaModName}SkyboxRenderer {
 		TextureManager textureManager = mc.getTextureManager();
 		<#list dimensions as dimension>
 			<#if dimension.enableCustomSkyboxTextures || dimension.enableCustomSunMoonTextures>
-				if (mc.player.world.getDimensionKey() == ${dimension.getModElement().getRegistryNameUpper()}) {
+				if (mc.player.dimension == ${dimension.getModElement().getRegistryNameUpper()}) {
 					<#if dimension.enableCustomSkyboxTextures>
 						renderCustomSkybox(posestack, textureManager, ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX);
 					</#if>
@@ -78,7 +78,7 @@ public class ${JavaModName}SkyboxRenderer {
 		float f11 = 1.0F - level.getRainStrength(partialTick);
 		RenderSystem.color4f(1, 1, 1, f11);
 		posestack.rotate(Vector3f.YP.rotationDegrees(-90.0F));
-		posestack.rotate(Vector3f.XP.rotationDegrees(level.func_242415_f(partialTick) * 360.0F));
+		posestack.rotate(Vector3f.XP.rotationDegrees(level.getCelestialAngle(partialTick) * 360.0F));
 		Matrix4f matrix4f1 = posestack.getLast().getMatrix();
 		float f12 = 30.0F;
 		textureManager.bindTexture(texture);
@@ -105,7 +105,7 @@ public class ${JavaModName}SkyboxRenderer {
 		float f11 = 1.0F - level.getRainStrength(partialTick);
 		RenderSystem.color4f(1, 1, 1, f11);
 		posestack.rotate(Vector3f.YP.rotationDegrees(-90.0F));
-		posestack.rotate(Vector3f.XP.rotationDegrees(level.func_242415_f(partialTick) * 360.0F));
+		posestack.rotate(Vector3f.XP.rotationDegrees(level.getCelestialAngle(partialTick) * 360.0F));
 		Matrix4f matrix4f1 = posestack.getLast().getMatrix();
 		float f12 = 20.0F;
 		textureManager.bindTexture(texture);
