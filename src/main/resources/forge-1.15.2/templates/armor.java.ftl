@@ -317,7 +317,6 @@ public abstract class ${name}Item extends ArmorItem {
 <#macro itemAttributeModifiers modifiers armorPart defaultEquipSlot defense>
 <#if modifiers?size != 0>
     <#assign hasToughness = data.toughness != 0>
-    <#assign hasKnockbackResistance = data.knockbackResistance != 0>
 
     <#assign slots = [defaultEquipSlot]>
     <#assign hasGlobal = false>
@@ -353,9 +352,6 @@ public abstract class ${name}Item extends ArmorItem {
             <#if hasToughness>
             builder.put(SharedMonsterAttributes.ARMOR_TOUGHNESS.getName(), new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor toughness", ${data.toughness}, AttributeModifier.Operation.ADDITION));
             </#if>
-            <#if hasKnockbackResistance>
-            builder.put(SharedMonsterAttributes.KNOCKBACK_RESISTANCE.getName(), new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor knockback resistance", ${data.knockbackResistance}, AttributeModifier.Operation.ADDITION));
-            </#if>
 
             <#list modifiers as modifier>
             builder.put(${modifier.attribute}.getName(), new AttributeModifier(UUID_${modifier?index}, "Armor modifier", ${modifier.amount}, AttributeModifier.Operation.${getAttributeOperation(modifier.operation)}));
@@ -385,9 +381,6 @@ public abstract class ${name}Item extends ArmorItem {
 
                 <#if hasToughness>
                 builder.put(SharedMonsterAttributes.ARMOR_TOUGHNESS.getName(), new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor toughness", ${data.toughness}, AttributeModifier.Operation.ADDITION));
-                </#if>
-                <#if hasKnockbackResistance>
-                builder.put(SharedMonsterAttributes.KNOCKBACK_RESISTANCE.getName(), new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor knockback resistance", ${data.knockbackResistance}, AttributeModifier.Operation.ADDITION));
                 </#if>
 
                 <#assign currentSlot = defaultEquipSlot>
