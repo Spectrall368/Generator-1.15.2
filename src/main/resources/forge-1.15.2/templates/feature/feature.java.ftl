@@ -109,6 +109,7 @@ public class ${name}Feature extends ${generator.map(featuretype, "features")} {
 		        DimensionType.THE_END
 		    </#if>
 	);
+	</#if>
 
 	<#if featuretype == "feature_simple_block" || (data.hasPlacedFeature() && ((spawnBiomes?has_content && isDimensionTag) || data.hasGenerationConditions() || (allHardcodedElements?size > 0)))>
 	@Override public boolean place(IWorld world, ChunkGenerator generator, Random random, BlockPos origin, ${configuration} config) {
